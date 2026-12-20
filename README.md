@@ -1,1 +1,49 @@
 # research_2-3surrogate
+
+**軸対称2Dから3Dへ　伝熱の到達点と反応拡散の予測限界**
+
+[図付きの研究ノート](Heat_RD_Predictability.md) · [PDF版](Heat_RD_Predictability.pdf) · [伝熱の比較条件](heat/README.md)
+
+1件の軸対称計算から、面内の形状と発熱・生成位置を変えた3D分布をどこまで予測できるかを検証する。伝熱では精度と計算時間、反応拡散では同じ観測と整合する物性の違いから生じる予測誤差の下限を扱う。
+
+実験は無次元の生成問題を使用する。以下のコマンドはリポジトリのルートから実行する。生成スクリプトは同名のデータを置換するので、数値を突合する場合は別の作業ディレクトリを使う。
+
+## 最短の検算
+
+Python 3.12、NumPy、SciPy、pandas、Matplotlib を使用。バージョンは v14/pack/requirements.txt を参照。図の日本語は Noto Sans CJK JP を使用。計算と集計にはフォント不要。数値ライブラリの1スレッド指定を各入口で設定する。必要に応じて仮想環境で実行する。
+
+    python -m pip install -r v14/pack/requirements.txt
+    python verify.py
+
+verify.py は配布データの整合、主結果、候補固定時のハッシュを照合する。独立の再実験をするには次の各スクリプトを実行する。推定のためのデータと評価のための3D参照を分けている。ハッシュはファイル整合の確認であり、第三者による事前登録ではない。
+
+## 伝熱
+
+    python heat/compare15.py v14/pack
+    python heat/fast15.py v14/pack
+
+詳細は heat/README.md。前回の20物性を再利用した比較である。v14 には元の計算スクリプトと、この比較及び報告書で参照した前回の結果を抜粋した。前回の全実験用のデータは含めない。実行に必要な生成コードは同梱。過去の異方性の反例は v14/extra/spatial_checks.json と verify_spatial.py、反復収束は v14/pack/data/integral_cg.csv、局所法比較は robust_stats.csv。今回の計時は heat/fast_timing.csv。時刻、ハードウェア、負荷により速度は変わる。
+
+## 反応拡散
+
+    cd rd
+    python design.py
+    python upper.py
+    python score.py
+    python audit.py
+    python storage.py
+    python stream.py
+    python constrained.py
+    python figs.py
+    cd ..
+    python verify.py
+
+- model.py が半径96セルと32深さの生成器・応答計算を定義する。design.py は3D出力を使わず二つの物理系を探索し、候補と観測誤差と平均成分の下限を固定する。upper.py は2成分・一様励起の相対上限を計算する。
+- score.py はその後の3D評価。5種の入力条件のうち3つは同じ矩形。mask は351セル。一定・対照・偏心・斜め帯・穴と切欠きでの偏心を区別した。直交変換後のユークリッドノルムは物理空間の等面積セルのノルムに対応する。audit.py は実際に打ち切った2D解と整合する候補の試験と、3D疎行列での独立検査。
+- storage.py は最初の24物性での探索的な半精度・単精度・倍精度比較。次の実験の設定選択用。stream.py は新規24物性での主要比較。prospective.txt に条件を記載。constrained.py は全場の収支最小二乗に物性の上下限も与えた追加対照。figs.py は報告書の4図を作る。
+- 記録された CSV の誤差、下限、上限は比率。表の百分率は100倍。d が公称反応強度、tol が CG の打切り条件、tol=0 は直接解。eps は field の許容相対半径。b または depth の 0、16、31 が生成面。seed は同じ d 群内での物性識別子。
+- data/pre.csv の pair は data/pairs.npy の行番号。形状は (1080, 2, 95)、末尾の軸は順に c 31個、k 32個、a 32個。kind=two は2成分のみ一致、all は全場の許容相対差、float16 と float32 は全セルの丸め一致。actual は丸め前の全場相対差。predicted は一様入力での二点下限。finite-all では中心の物性を利用して候補を構成する。これを未知の観測からの汎用推定器と解釈しない。
+- data/box.csv の peak は生成面でのスカラー下限、radius は絶対誤差の半径、upper は各座標別の簡易相対上限。報告書のより鋭い上限は data/cert.csv の ub。data/output.csv.gz の bound は事前下限、verified は同一候補対を3Dで評価した二点下限、surface と source は観測する面を限定した二点下限。これらは手法の実測誤差ではない。
+- data/stream.csv.gz の err は予測器の実測相対誤差。inf は非正・非有限係数による失敗で成功率の分母に含める。hit は 1% 未満。inside は量子化後も事前範囲内であるかの別診断。bounded.csv では量子化前にだけ制約を課す。third と flux はそれぞれ濃度3列と濃度2列＋面流束、early は係数を先に計算、late は列を先に量子化、material は真の係数を直接保存する対照。全場 LS は残差を濃度の元の面積重みで最小化し、スカラーの振幅が弱いモードで無理に割らない。
+- 192 B は係数または観測の固定長ペイロード。共通の格子、ソース、規格化、入出力 API、モデル識別子は含めない。stream の encode_us と decode_us は内部診断。流束作成や固有分解を含む総費用評価用ではない。3D合成は同じ分離解であり、3Dを無計算で予測したという主張ではない。
+- 数値環境で丸め境界、線形計画、速度に差が出る場合がある。logs は作成時の統計値。2成分の一致は浮動小数点の許容差で検査した。照合ハッシュには対応コードとバイナリの出力が含まれるので、改行やファイルを変更した場合は design.py から再生成する。

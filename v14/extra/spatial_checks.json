@@ -1,0 +1,39 @@
+{
+  "seed": 8305,
+  "family": "unseen",
+  "cartesian_depth": 46,
+  "rectangle0": {
+    "cells": 123648,
+    "rel_residual": 1.995973600518575e-11,
+    "rel_heat_imbalance": 1.6275869541004795e-13,
+    "rel_L2": 1.3361968214206974e-11,
+    "rel_max": 1.419153735395144e-11
+  },
+  "polygon2": {
+    "cells": 15552,
+    "rel_residual": 1.910530548002171e-11,
+    "rel_heat_imbalance": 3.4305891460917337e-13,
+    "rel_L2": 1.7969041099438147e-11,
+    "rel_max": 1.7813744595873368e-11
+  },
+  "polar20": {
+    "nr": 20,
+    "ntheta": 40,
+    "cells": 38400,
+    "max_rel_residual": 1.921963962667369e-11,
+    "max_rel_heat_imbalance": 7.220890552162018e-13,
+    "axisym_rel_L2": 1.7763284047755696e-12,
+    "nonaxisym_rel_L2_vs_isotropic": 0.17869166983157997,
+    "unavoidable_worst_relative_L2": 0.09136659579573049
+  },
+  "polar40": {
+    "nr": 40,
+    "ntheta": 80,
+    "cells": 153600,
+    "max_rel_residual": 1.9146193613036508e-11,
+    "max_rel_heat_imbalance": 5.335731856348502e-13,
+    "axisym_rel_L2": 1.159692217562255e-12,
+    "nonaxisym_rel_L2_vs_isotropic": 0.17839742665938194,
+    "unavoidable_worst_relative_L2": 0.09119975045708721
+  }
+}

@@ -1,0 +1,13 @@
+Worst relative difference vs. original: method
+KRR256    0.000000e+00
+fit47     2.115015e-13
+known     1.264485e-12
+Name: rel, dtype: float64
+                 rep  prepare   warm  predict
+task   method                                
+FE1    KRR256  239.0   359.25  94.51   462.03
+       fit47   239.0   448.15  97.88   560.83
+       known   239.0   429.70  94.80   528.62
+hidden KRR256  240.0   362.62  96.90   468.84
+       fit47   240.0   446.94  96.92   553.51
+       known   240.0   521.37  97.17   622.00
