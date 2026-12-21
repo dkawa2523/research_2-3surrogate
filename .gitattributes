@@ -4,3 +4,4 @@
 *.gz binary
 *.npy binary
 *.bin binary
+*.npz binary

@@ -1,0 +1,5 @@
+Ez minimax for s=1 or 4: sqrt(29705)/457 0.377136510409147
+Ez minimax for two blocks (1,4) or (4,1): 3*sqrt(11882)/914 0.3577831085102115
+p(1)=p(4): Matrix([[25857/1828, 3145/914, 17/457]])
+p(2): Matrix([[5525/392, 170/49, 17/392]])
+100 random systems: maxima of state, heat, unitarity residuals [1.62951990e-15 5.92287238e-15 1.54501968e-15]

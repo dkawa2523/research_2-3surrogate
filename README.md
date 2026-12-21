@@ -1,5 +1,24 @@
 # research_2-3surrogate
 
+## 電磁気と流体の検証
+
+外部コイルと吸収層を分離したモデルで、軸対称の記録に現れない物性の影響を調べる。局所吸収電力を予測するための電流成分と計算時間を比較し、円環流路の速度・流量についても検証した。すべて無次元の合成問題で、実機計測・プラズマ連成の結果は含まない。
+
+| 研究段階 | 結果 | 再現手順 |
+|---|---|---|
+| 第22版　外部コイルと流体 | [詳細](em22/EM22_Final.md) · [図付き要約](em22/EM22_Brief.pdf) | [電磁気](em22/README.md) · [3次元流体](em22/flow3/README.md) · [断面流れ](em22/fluid/README.md) |
+| 第21版　観測の選択と計算の省略 | [詳細](em21/EM21_Observation_and_Computation.md) · [図付き要約](em21/EM21_Brief.pdf) | [第21版の手順](em21/README.md) |
+| 第20版　局所電力と予測限界 | [詳細](em20/EM_Local_Power.md) · [次段階の検証計画](em20/EM_Verification_Plan.md) | [第20版の手順](em20/README.md) |
+
+各版の再現に必要なコード、予測記録、採点結果を版ごとに収録した。付属のハッシュはファイルの整合検査に使う。再計算時は結果を上書きするので作業用のコピーを使う。
+
+第22版の保存済みの判定と件数をリポジトリ直下から確認する。
+
+    python -m pip install -r em22/requirements.txt
+    python em22/verify.py
+
+## 伝熱と反応拡散の検証
+
 **軸対称2Dから3Dへ　伝熱の到達点と反応拡散の予測限界**
 
 [図付きの研究ノート](Heat_RD_Predictability.md) · [PDF版](Heat_RD_Predictability.pdf) · [伝熱の比較条件](heat/README.md)
