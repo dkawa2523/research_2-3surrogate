@@ -1,0 +1,9 @@
+ phi init  field  maxdiff   frac14  lower_coeff  lower_state
+   0 cold   ln n 2.616514 0.000000         13.0          3.0
+   0 cold 2 ln T 0.216502 0.000000          2.0          1.0
+   0 cold   ln h 0.696077 0.000000          4.0          1.0
+   0 cold   ln r 3.632252 0.004167         18.0          4.0
+   0 warm   ln n 0.179770 0.000000          1.0          1.0
+   0 warm 2 ln T 0.018656 0.000000          1.0          1.0
+   0 warm   ln h 0.083794 0.000000          1.0          1.0
+   0 warm   ln r 0.180989 0.000000          1.0          1.0
