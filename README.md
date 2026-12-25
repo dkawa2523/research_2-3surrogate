@@ -1,6 +1,21 @@
 # research_2-3surrogate
 
-## 現在の研究方針（2026年12月25日）
+## Arプラズマの非線形な3D応答と電子密度の偏りの反転（2026年12月25日）
+
+[検証報告書](ar/response/Ar3D_Response.pdf) · [モデルと再現手順](ar/response/README.md) · [追加8系列の比較](ar/response/results/new_summary.csv) · [単独要因の検証](ar/response/results/intervention.csv)
+
+既存の軸対称2D平衡9条件の範囲で、3D教師を使わずに密度の偏りを予測した。中心平衡から三次までの応答を求め、連成残差から四・五次の項を選択した。追加8系列で非線形成分の平均絶対誤差は0.0103ポイント。物理残差のみの三次学習は0.0703、混合四次を加えた古典法は0.0437ポイントだった。比較には共通の計算予算上限を使用し、実行時間は手法ごとに異なる。
+
+反転した1系列の単独要因の計算で、下面損失の非線形応答が偏りの向きを変えることを確認した。定常の縮約Arモデルでの結果であり、実機への適用や2Dの9解すべての必要性は未確認。初期案の失敗、事後対照、検証用の3D参照解144件も収録した。
+
+```bash
+cd ar/response
+sha256sum --quiet -c SHA256SUMS
+python restore.py
+sha256sum --quiet -c prior.sha256 extra.sha256 new.sha256 driver.sha256
+```
+
+## 前回の研究計画（2026年12月25日時点の記録）
 
 [研究の目的・制約](ar/3D_Research_Charter.md) · [複数物理場による作用素学習の仮説・比較・終了条件](ar/Ar_Multi2D.md)
 
