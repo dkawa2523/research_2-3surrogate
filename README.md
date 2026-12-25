@@ -1,5 +1,19 @@
 # research_2-3surrogate
 
+## Codexで続ける Ar の2D平衡と未知3D応答の研究（2026年12月26日）
+
+[セットアップと実行手順](ar/transfer/README.md) · [次の検証依頼](ar/transfer/CODEX_START.md) · [研究構想 A〜F](ar/transfer/docs/Ar3D_Research_Questions.pdf) · [平衡診断の報告](ar/transfer/docs/Ar9_Equilibrium.pdf)
+
+このブランチの作業先は **`ar/transfer/`**。2D計算は既存9条件に固定し、未知の壁・コイル配置で生じる3D分布の変化を予測する。2D平衡のどの情報が効くか（A）、その効果が3Dに届く経路（D）を調べ、低次統計の等しい壁の違い（E）で判定する。既存モデルと探索計算の再現手順を収録した。新しい全連成残差の学習と未見構造での判定はこれから行う。
+
+```bash
+cd ar/transfer
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r arprinciple/requirements.txt
+bash run.sh check
+```
+
 ## Arプラズマの非線形な3D応答と電子密度の偏りの反転（2026年12月25日）
 
 [検証報告書](ar/response/Ar3D_Response.pdf) · [モデルと再現手順](ar/response/README.md) · [追加8系列の比較](ar/response/results/new_summary.csv) · [単独要因の検証](ar/response/results/intervention.csv)
